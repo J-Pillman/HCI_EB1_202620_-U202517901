@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marketplace Conecta</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- BARRA SUPERIOR DE NAVEGACIÓN -->
+    <header class="top-header">
+      <div class="header-top-row">
+        <h1 class="brand-title" id="dynamic-brand-title">Marketplace Conecta</h1>
+        <div class="header-right-tools" id="header-tools-container">
+          <!-- El buscador o botón A+ se muestra dinámicamente según la vista -->
+          <div class="search-wrapper" id="global-search-box">
+            <input type="text" id="search-input" placeholder="Buscar producto..." aria-label="Buscar producto">
+          </div>
+          <button type="button" class="btn-outline btn-a11y hidden" id="btn-large-text" aria-pressed="false">
+            A+ Texto grande
+          </button>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <button type="button" class="nav-link active" data-target="view-inicio">Inicio</button>
+        <button type="button" class="nav-link" data-target="view-comparador">Comparador</button>
+        <button type="button" class="nav-link" data-target="view-guiada">Compra Guiada</button>
+        <button type="button" class="nav-link" id="nav-mis-pedidos" data-target="view-inicio" data-scroll="orders-panel">Mis pedidos</button>
+      </nav>
+    </header>
+
+    <!-- BANNER DE CONFIRMACIÓN GLOBAL -->
+    <div id="toast-banner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+    <!-- =====================================================================
+         PANTALLA 1: SEGMENTO 1 - COMPRA RÁPIDA (INICIO)
+         ===================================================================== -->
+    <main id="view-inicio" class="view-section active">
+      <div class="s1-grid">
+        <!-- COLUMNA IZQUIERDA -->
+        <div class="s1-left">
+          <!-- TARJETA SUGERENCIA IA -->
+          <div class="ai-suggestion-wrapper">
+            <section class="card card-ai" id="ai-suggestion-card">
+              <h2>Sugerencias según tu perfil e historial</h2>
+              <ul class="bullet-list" id="ai-suggestion-details">
+                <li><strong id="ai-item-name">Zapatillas T42 (Recompra)</strong></li>
+                <li id="ai-item-price">S/ 149 total &nbsp; Envío incluido</li>
+              </ul>
+
+              <!-- Formulario inline oculto para "Editar" -->
+              <div id="ai-edit-form" class="ai-edit-box hidden">
+                <label for="edit-ai-product">Producto / Talla:</label>
+                <input type="text" id="edit-ai-product" value="Zapatillas T42 (Recompra)">
+                <label for="edit-ai-price">Precio total (S/):</label>
+                <input type="number" id="edit-ai-price" value="149">
+                <div class="inline-actions">
+                  <button type="button" class="btn-secondary btn-sm" id="btn-save-ai-edit">Guardar</button>
+                  <button type="button" class="btn-outline btn-sm" id="btn-cancel-ai-edit">Cancelar</button>
+                </div>
+              </div>
+
+              <button type="button" class="link-edit" id="btn-edit-ai">- Editar</button>
+
+              <div class="card-actions-row">
+                <button type="button" class="btn-accent" id="btn-accept-ai">Aceptar</button>
+                <button type="button" class="btn-outline" id="btn-reject-ai">Rechazar</button>
+              </div>
+            </section>
+
+            <!-- Flecha conectora del diseño original -->
+            <div class="connector-arrow-s1" aria-hidden="true">
+              <span class="arrow-graphic">⟶</span>
+              <span class="arrow-label">Sugerencia<br>IA</span>
+            </div>
+          </div>
+
+          <!-- PRODUCTOS RECOMENDADOS PARA TI -->
+          <section class="recommended-section">
+            <div class="section-header-inline">
+              <h2>Productos recomendados para ti</h2>
+              <button type="button" class="btn-reset-filter hidden" id="btn-clear-s1-filters">Mostrar todos</button>
+            </div>
+
+            <div id="s1-products-list" class="products-stack">
+              <!-- Producto 1 -->
+              <article class="card product-row-card" data-title="Título - Producto 1" data-brand="Marca" data-price="89.00" data-tags="Filtros,Garantía,Recomprar">
+                <div class="product-row-info">
+                  <h3>Título - Producto 1</h3>
+                  <p class="meta-text">Marca / Llega mañana</p>
+                  <p class="price-text">S/ 89.00 total (envío incl.)</p>
+                  <div class="chips-row">
+                    <button type="button" class="chip-filter" data-filter="Filtros">Filtros</button>
+                    <button type="button" class="chip-filter" data-filter="Garantía">Garantía</button>
+                    <button type="button" class="chip-filter" data-filter="Recomprar">Recomprar</button>
+                  </div>
+                </div>
+                <div class="product-row-action">
+                  <button type="button" class="btn-accent btn-buy-s1" data-name="Título - Producto 1" data-price="S/ 89.00">Comprar</button>
+                </div>
+              </article>
+
+              <!-- Producto 2 -->
+              <article class="card product-row-card" data-title="Título - Producto 2" data-brand="Marca" data-price="120.00" data-tags="Marca,Stock">
+                <div class="product-row-info">
+                  <h3>Título - Producto 2</h3>
+                  <p class="meta-text">Marca / Llega hoy</p>
+                  <p class="price-text">S/ 120.00 total (envío incl.)</p>
+                  <div class="chips-row">
+                    <button type="button" class="chip-filter" data-filter="Marca">Marca</button>
+                    <button type="button" class="chip-filter" data-filter="Stock">Stock</button>
+                  </div>
+                </div>
+                <div class="product-row-action">
+                  <button type="button" class="btn-accent btn-buy-s1" data-name="Título - Producto 2" data-price="S/ 120.00">Comprar</button>
+                </div>
+              </article>
+
+              <!-- Producto 3 -->
+              <article class="card product-row-card" data-title="Título - Producto 3" data-brand="Marca" data-price="65.00" data-tags="Envío hoy">
+                <div class="product-row-info">
+                  <h3>Título - Producto 3</h3>
+                  <p class="meta-text">Marca / Entrega rápida</p>
+                  <p class="price-text">S/ 65.00 total</p>
+                  <div class="chips-row">
+                    <button type="button" class="chip-filter" data-filter="Envío hoy">Envío hoy</button>
+                  </div>
+                </div>
+                <div class="product-row-action">
+                  <button type="button" class="btn-accent btn-buy-s1" data-name="Título - Producto 3" data-price="S/ 65.00">Comprar</button>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <!-- COLUMNA DERECHA: ESTADO DE MIS PEDIDOS Y ALERTAS -->
+        <aside class="s1-right" id="orders-panel">
+          <section class="orders-status-box">
+            <h2>Estado de mis pedidos</h2>
+            <ul class="orders-timeline" id="orders-list">
+              <li class="order-item">
+                <span class="status-circle status-active"></span>
+                <div>
+                  <strong>Pagado</strong>
+                  <p>Pedido #1234</p>
+                </div>
+              </li>
+              <li class="order-item">
+                <span class="status-circle"></span>
+                <div>
+                  <strong>En camino</strong>
+                  <p>Pedido #1230 (Mié 17)</p>
+                </div>
+              </li>
+              <li class="order-item">
+                <span class="status-circle"></span>
+                <div>
+                  <strong>Entregado</strong>
+                  <p>Pedido #1198</p>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <hr class="section-divider">
+
+          <section class="alerts-box">
+            <h2>Alertas de cierre / urgentes</h2>
+            <div class="alert-row">
+              <span>Pedido #1234</span>
+              <strong class="badge-urgent">Hoy</strong>
+            </div>
+            <div class="alert-row">
+              <span>Devolución #402</span>
+              <strong>Viernes 17</strong>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <!-- =====================================================================
+         PANTALLA 2: SEGMENTO 2 - COMPARADOR
+         ===================================================================== -->
+    <main id="view-comparador" class="view-section hidden">
+      <!-- FILTROS SUPERIORES -->
+      <div class="filter-bar-s2">
+        <div class="dropdown-filter">
+          <label for="filter-price" class="sr-only">Precio</label>
+          <select id="filter-price" class="pill-select">
+            <option value="all">Precio ▾</option>
+            <option value="total">Costo total todo incluido</option>
+            <option value="base">Menor precio base</option>
+          </select>
+        </div>
+
+        <div class="dropdown-filter">
+          <label for="filter-warranty" class="sr-only">Garantía</label>
+          <select id="filter-warranty" class="pill-select">
+            <option value="all">Garantía ▾</option>
+            <option value="12">12 meses o más</option>
+            <option value="3">3 meses o más</option>
+          </select>
+        </div>
+
+        <div class="dropdown-filter">
+          <label for="filter-return" class="sr-only">Devolución</label>
+          <select id="filter-return" class="pill-select">
+            <option value="all">Devolución ▾</option>
+            <option value="free">30 días gratis</option>
+            <option value="any">Todas</option>
+          </select>
+        </div>
+
+        <div class="dropdown-filter">
+          <label for="filter-seller" class="sr-only">Vendedor</label>
+          <select id="filter-seller" class="pill-select">
+            <option value="all">Vendedor ▾</option>
+            <option value="verified">Vendedor confiable</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- TABLA COMPARATIVA IA -->
+      <section class="comparator-table-section">
+        <h2 class="section-title-indent">IA Comparador de Productos</h2>
+
+        <div class="table-responsive">
+          <table class="comparison-table" id="comparison-table">
+            <thead>
+              <tr>
+                <th>Criterios</th>
+                <th>Producto A</th>
+                <th>Producto B</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-row="precio">
+                <td>Costo total</td>
+                <td>S/ 350</td>
+                <td>S/ 330 + envío</td>
+              </tr>
+              <tr data-row="garantia">
+                <td>Garantía</td>
+                <td>12 meses</td>
+                <td>3 meses</td>
+              </tr>
+              <tr data-row="devolucion">
+                <td>Devolución</td>
+                <td>30 días gratis</td>
+                <td>7 días</td>
+              </tr>
+              <tr data-row="resenas">
+                <td>Reseñas</td>
+                <td>4.5 ★ Verificadas</td>
+                <td>3.8 Sin verificar</td>
+              </tr>
+              <tr data-row="oferta">
+                <td>Historial / Oferta</td>
+                <td class="text-trust">Oferta real ✓</td>
+                <td class="text-warning">▲ Alerta engañosa</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- BOTONES DE ACCIÓN IA -->
+        <div class="comparator-actions">
+          <button type="button" class="btn-outline pill-btn" id="btn-edit-criteria">✎ Editar Criterios</button>
+          <button type="button" class="btn-outline pill-btn" id="btn-view-reviews">☐ Ver Reseñas</button>
+          <button type="button" class="btn-outline pill-btn" id="btn-ignore-ai">✕ Ignorar IA</button>
+        </div>
+
+        <!-- PANEL DESPLEGABLE: EDITAR CRITERIOS -->
+        <div id="panel-edit-criteria" class="interactive-panel hidden">
+          <h3>Prioridad para cálculo IA</h3>
+          <p>Elige qué criterio pesa más en tu decisión para recalcular la recomendación:</p>
+          <div class="criteria-options">
+            <label><input type="radio" name="ai-priority" value="seguridad" checked> Seguridad, garantía y oferta real</label>
+            <label><input type="radio" name="ai-priority" value="precio-base"> Menor precio base inmediato</label>
+          </div>
+        </div>
+
+        <!-- PANEL DESPLEGABLE: VER RESEÑAS -->
+        <div id="panel-reviews" class="interactive-panel hidden">
+          <h3>Análisis de Reseñas Verificadas</h3>
+          <div class="reviews-split">
+            <div>
+              <strong>Producto A (4.5 ★ - 128 compras verificadas):</strong>
+              <p>"Excelente calidad y llegó sin costos ocultos. La garantía cubre fallas de fábrica."</p>
+            </div>
+            <div>
+              <strong>Producto B (3.8 ★ - Sin verificación):</strong>
+              <p>"El envío sube el precio final en S/ 35 y el vendedor tarda en responder."</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="section-divider">
+
+      <!-- TARJETAS DE DECISIÓN: PRODUCTO A VS PRODUCTO B -->
+      <section class="decision-cards-grid">
+        <!-- Tarjeta Producto A -->
+        <article class="card decision-card recommended-card" id="card-prod-a">
+          <h3>Producto A</h3>
+          <ul class="checklist">
+            <li>☑ Reseñas verificadas</li>
+            <li>☑ Vendedor confiable</li>
+            <li>☑ Oferta real (gráfico)</li>
+          </ul>
+
+          <div class="ai-verdict" id="verdict-prod-a">
+            <strong class="verdict-title">Recomendado ✓</strong>
+            <span class="verdict-sub">Opción 1</span>
+          </div>
+
+          <button type="button" class="btn-accent btn-buy-s2" id="btn-buy-a" data-product="Producto A">Comprar</button>
+        </article>
+
+        <!-- Tarjeta Producto B -->
+        <article class="card decision-card" id="card-prod-b">
+          <h3>Producto B</h3>
+          <ul class="checklist">
+            <li>☑ Menor precio base</li>
+            <li class="text-warning">▲ Alerta oferta engañosa</li>
+            <li>☐ Garantía corta</li>
+          </ul>
+
+          <div class="ai-verdict hidden" id="verdict-prod-b">
+            <strong class="verdict-title">Recomendado ✓</strong>
+            <span class="verdict-sub">Opción por precio base</span>
+          </div>
+
+          <button type="button" class="btn-outline btn-buy-s2" id="btn-buy-b" data-product="Producto B">Comprar</button>
+        </article>
+      </section>
+
+      <p class="helper-caption" id="s2-payment-note">[Al pagar: mostrar mensaje "Pago confirmado" para evitar doble clic]</p>
+    </main>
+
+    <!-- =====================================================================
+         PANTALLA 3: SEGMENTO 3 - COMPRA GUIADA
+         ===================================================================== -->
+    <main id="view-guiada" class="view-section hidden">
+      <h2 class="guided-main-title">Tu compra guiada paso a paso</h2>
+
+      <div class="s3-grid">
+        <!-- COLUMNA IZQUIERDA: ASISTENTE IA Y CONECTORES -->
+        <div class="s3-left">
+          <section class="card assistant-box">
+            <h3>Asistente IA (Voz/Texto)</h3>
+            <p class="disclaimer-text">La IA puede equivocarse.<br>Revisa tus datos antes de pagar.</p>
+
+            <!-- Caja de feedback de voz/texto en vivo -->
+            <div id="assistant-live-box" class="assistant-speech-bubble">
+              "Hola, estamos en el Paso 2. Escribe tu dirección de entrega para continuar."
+            </div>
+
+            <button type="button" class="btn-secondary btn-block" id="btn-talk-assistant">
+              Hablar con Asistente
+            </button>
+
+            <div class="two-col-buttons">
+              <button type="button" class="btn-outline" id="btn-repeat-voice">↺ Repetir</button>
+              <button type="button" class="btn-outline" id="btn-pause-voice">⏸ Pausar</button>
+            </div>
+
+            <button type="button" class="btn-outline btn-block" id="btn-human-agent">
+              👤 Hablar con una persona
+            </button>
+
+            <label class="companion-card" for="chk-companion">
+              <div class="companion-header">
+                <input type="checkbox" id="chk-companion" checked>
+                <span><strong>[✓] Modo acompañante</strong></span>
+              </div>
+              <span class="companion-sub">Compartir con un familiar</span>
+            </label>
+          </section>
+
+          <!-- Flechas ortogonales hacia Resumen de tu compra (replicando boceto) -->
+          <div class="orthogonal-connectors" aria-hidden="true">
+            <div class="connector-line line-top"><span>⟶</span></div>
+            <div class="connector-line line-bottom"><span>⟶</span></div>
+          </div>
+        </div>
+
+        <!-- COLUMNA DERECHA: PROGRESO, FORMULARIO Y RESUMEN -->
+        <div class="s3-right">
+          <section class="progress-section">
+            <h3 id="step-heading">Progreso: Paso 2 de 4</h3>
+            <div class="progress-bar-row">
+              <span id="progress-percent" class="progress-label">50 %</span>
+              <div class="progress-track" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-fill" id="progress-fill" style="width: 50%;"></div>
+              </div>
+            </div>
+
+            <!-- LISTA DE PASOS -->
+            <ul class="steps-checklist" id="guided-steps-list">
+              <li class="step-done" id="step-item-1">✓ Paso 1: Producto elegido</li>
+              <li class="step-current" id="step-item-2">▶ Paso 2: Dirección de entrega</li>
+            </ul>
+
+            <!-- CONTENIDO DINÁMICO DEL PASO ACTUAL -->
+            <div id="step-dynamic-area" class="step-input-area">
+              <!-- Paso 2: Dirección -->
+              <div id="step-content-2">
+                <label for="input-address" class="sr-only">Dirección de entrega</label>
+                <input type="text" id="input-address" class="large-input" placeholder="Escribe tu dirección aquí...">
+                <p class="input-hint">Ejemplo: Av. Lima 123, Miraflores</p>
+                <p class="validation-msg" id="address-validation-msg">[Validación: campo obligatorio]</p>
+              </div>
+
+              <!-- Paso 3: Medio de pago (se muestra al avanzar) -->
+              <div id="step-content-3" class="hidden">
+                <label for="select-payment" class="field-label">Selecciona tu medio de pago seguro:</label>
+                <select id="select-payment" class="large-input">
+                  <option value="Tarjeta terminada en 4589">Tarjeta de Débito / Crédito (**** 4589)</option>
+                  <option value="Pago contra entrega">Pago contra entrega al recibir</option>
+                  <option value="Yape / Plin">Billetera digital (Yape / Plin)</option>
+                </select>
+              </div>
+
+              <!-- Paso 4: Confirmar compra (se muestra al avanzar) -->
+              <div id="step-content-4" class="hidden">
+                <div class="final-confirm-box">
+                  <p><strong>Revisa tus datos finales:</strong></p>
+                  <p id="confirm-address-preview">Dirección: —</p>
+                  <p id="confirm-payment-preview">Pago: —</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- PASOS SIGUIENTES PENDIENTES -->
+            <ul class="steps-checklist steps-upcoming" id="upcoming-steps-list">
+              <li id="step-item-3">○ Paso 3: Medio de pago</li>
+              <li id="step-item-4">○ Paso 4: Confirmar compra</li>
+            </ul>
+
+            <!-- BOTONES ATRÁS Y CONTINUAR -->
+            <div class="guided-nav-buttons">
+              <button type="button" class="btn-outline" id="btn-step-back">← Atrás</button>
+              <button type="button" class="btn-accent" id="btn-step-next">Continuar →</button>
+            </div>
+          </section>
+
+          <!-- RESUMEN DE TU COMPRA -->
+          <section class="purchase-summary-section">
+            <h3>Resumen de tu compra</h3>
+
+            <div class="card summary-card">
+              <strong>Producto: Auriculares X</strong>
+              <p>Costo total: S/ 120.00</p>
+              <p class="meta-text">Envío incluido · Sin cargos extra</p>
+            </div>
+
+            <div class="card summary-card">
+              <strong>Entrega estimada: Mañana</strong>
+              <p>Devolución: 30 días gratis</p>
+              <p class="meta-text">Confirmación final antes de pagar</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
